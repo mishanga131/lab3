@@ -15,6 +15,7 @@ const description = ref('')
 const text = ref('')
 const tags = ref('')
 const places = ref('')
+const photos = ref('')
 const error = ref('')
 
 // "гори, похід" -> ['гори', 'похід']
@@ -44,7 +45,7 @@ function save() {
     description: description.value,
     text: text.value,
     tags: toList(tags.value),
-    photos: [],
+    photos: toList(photos.value),
     places: toList(places.value),
   })
 
@@ -98,6 +99,11 @@ function save() {
       <label class="form-control">
         <span class="label">Відвідані місця (через кому)</span>
         <input v-model="places" type="text" class="input w-full" />
+      </label>
+
+      <label class="form-control sm:col-span-2">
+        <span class="label">Фото (посилання через кому)</span>
+        <input v-model="photos" type="text" placeholder="https://..." class="input w-full" />
       </label>
 
       <p v-if="error" class="text-error sm:col-span-2">{{ error }}</p>
