@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Trip } from '@/types'
+import { formatDate } from '@/utils/formatDate'
 
 defineProps<{
   trip: Trip
@@ -14,7 +15,7 @@ defineProps<{
     <div class="card-body">
       <h2 class="card-title">{{ trip.title }}</h2>
       <p class="text-sm opacity-70">{{ trip.country }}, {{ trip.city }}</p>
-      <p class="text-sm opacity-70">{{ trip.dateFrom }} — {{ trip.dateTo }}</p>
+      <p class="text-sm opacity-70">{{ formatDate(trip.dateFrom) }} — {{ formatDate(trip.dateTo) }}</p>
       <p>{{ trip.description }}</p>
       <div class="flex flex-wrap gap-1">
         <span v-for="tag in trip.tags" :key="tag" class="badge badge-outline">#{{ tag }}</span>

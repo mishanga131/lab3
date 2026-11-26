@@ -2,6 +2,7 @@
 import { computed, watchEffect } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useTripsStore } from '@/stores/trips'
+import { formatDate } from '@/utils/formatDate'
 
 const route = useRoute()
 const router = useRouter()
@@ -23,7 +24,7 @@ watchEffect(() => {
       <RouterLink to="/" class="btn btn-sm w-fit">← Назад</RouterLink>
 
       <h1 class="text-3xl font-bold">{{ trip.title }}</h1>
-      <p class="opacity-70">{{ trip.country }}, {{ trip.city }} · {{ trip.dateFrom }} — {{ trip.dateTo }}</p>
+      <p class="opacity-70">{{ trip.country }}, {{ trip.city }} · {{ formatDate(trip.dateFrom) }} — {{ formatDate(trip.dateTo) }}</p>
 
       <div class="flex flex-wrap gap-1">
         <span v-for="tag in trip.tags" :key="tag" class="badge badge-primary">#{{ tag }}</span>
