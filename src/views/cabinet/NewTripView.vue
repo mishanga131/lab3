@@ -36,6 +36,15 @@ function save() {
     return
   }
 
+  // мітки з маленької літери і без #, щоб не було дублів у фільтрі
+  const tagList: string[] = []
+  for (const tag of toList(tags.value)) {
+    const clean = tag.toLowerCase().replace('#', '')
+    if (!tagList.includes(clean)) {
+      tagList.push(clean)
+    }
+  }
+
   const id = store.addTrip({
     title: title.value,
     country: country.value,
@@ -44,8 +53,7 @@ function save() {
     dateTo: dateTo.value,
     description: description.value,
     text: text.value,
-    // мітки з маленької літери і без #, щоб не було дублів у фільтрі
-    tags: toList(tags.value).map((tag) => tag.toLowerCase().replace('#', '')),
+    tags: tagList,
     photos: toList(photos.value),
     places: toList(places.value),
   })
