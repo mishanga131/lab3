@@ -4,6 +4,10 @@ import HomeView from '@/views/HomeView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
+  // при переході на іншу сторінку прокручуємо вгору
+  scrollBehavior() {
+    return { top: 0 }
+  },
   routes: [
     {
       path: '/',
