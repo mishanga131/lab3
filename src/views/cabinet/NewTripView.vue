@@ -27,7 +27,8 @@ function toList(value: string) {
 }
 
 function save() {
-  if (!title.value || !country.value || !dateFrom.value || !dateTo.value) {
+  // trim — щоб не можна було зберегти назву з самих пробілів
+  if (!title.value.trim() || !country.value.trim() || !dateFrom.value || !dateTo.value) {
     error.value = 'Заповніть назву, країну і дати'
     return
   }
@@ -46,13 +47,13 @@ function save() {
   }
 
   const id = store.addTrip({
-    title: title.value,
-    country: country.value,
-    city: city.value,
+    title: title.value.trim(),
+    country: country.value.trim(),
+    city: city.value.trim(),
     dateFrom: dateFrom.value,
     dateTo: dateTo.value,
-    description: description.value,
-    text: text.value,
+    description: description.value.trim(),
+    text: text.value.trim(),
     tags: tagList,
     photos: toList(photos.value),
     places: toList(places.value),
