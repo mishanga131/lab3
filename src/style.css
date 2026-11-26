@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: emerald --default;
+}
+
+/* активне посилання в меню (клас додає vue-router) */
+.nav-link.router-link-active {
+  @apply bg-primary text-primary-content;
+}
