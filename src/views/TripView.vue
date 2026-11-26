@@ -24,7 +24,7 @@ watchEffect(() => {
       <RouterLink to="/" class="btn btn-sm w-fit">← Назад</RouterLink>
 
       <h1 class="text-3xl font-bold">{{ trip.title }}</h1>
-      <p class="opacity-70">{{ trip.country }}, {{ trip.city }} · {{ formatDate(trip.dateFrom) }} — {{ formatDate(trip.dateTo) }}</p>
+      <p class="opacity-70">{{ trip.country }}<span v-if="trip.city">, {{ trip.city }}</span> · {{ formatDate(trip.dateFrom) }} — {{ formatDate(trip.dateTo) }}</p>
 
       <div class="flex flex-wrap gap-1">
         <span v-for="tag in trip.tags" :key="tag" class="badge badge-primary">#{{ tag }}</span>

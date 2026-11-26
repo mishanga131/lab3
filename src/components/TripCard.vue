@@ -14,7 +14,7 @@ defineProps<{
     </figure>
     <div class="card-body">
       <h2 class="card-title">{{ trip.title }}</h2>
-      <p class="text-sm opacity-70">{{ trip.country }}, {{ trip.city }}</p>
+      <p class="text-sm opacity-70">{{ trip.country }}<span v-if="trip.city">, {{ trip.city }}</span></p>
       <p class="text-sm opacity-70">{{ formatDate(trip.dateFrom) }} — {{ formatDate(trip.dateTo) }}</p>
       <p>{{ trip.description }}</p>
       <div class="flex flex-wrap gap-1">
