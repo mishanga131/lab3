@@ -44,7 +44,8 @@ function save() {
     dateTo: dateTo.value,
     description: description.value,
     text: text.value,
-    tags: toList(tags.value),
+    // мітки з маленької літери і без #, щоб не було дублів у фільтрі
+    tags: toList(tags.value).map((tag) => tag.toLowerCase().replace('#', '')),
     photos: toList(photos.value),
     places: toList(places.value),
   })
