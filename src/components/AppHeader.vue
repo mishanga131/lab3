@@ -14,7 +14,9 @@ function logout() {
 <template>
   <header class="navbar bg-base-100 shadow">
     <div class="max-w-5xl w-full mx-auto flex justify-between">
-      <RouterLink to="/" class="text-xl font-bold">🌍 Щоденник мандрівника</RouterLink>
+      <RouterLink to="/" class="text-xl font-bold">
+        🌍 <span class="hidden sm:inline">Щоденник мандрівника</span>
+      </RouterLink>
 
       <nav class="flex gap-2 items-center">
         <RouterLink to="/" class="nav-link btn btn-ghost btn-sm">Стрічка</RouterLink>
